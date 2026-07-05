@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kereta Pola - Asla PAUD Islamic School</title>
+    <style>
+        :root {
+            --bg-color: #f0f7f4;
+            --primary-color: #2a9d8f;
+            --secondary-color: #e76f51;
+            --accent-color: #e9c46a;
+            --text-color: #264653;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka One', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .school-name {
+            font-size: 16px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .bismillah {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #2b2b2b;
+            font-style: italic;
+        }
+
+        /* Level Selector */
+        .level-container {
+            margin: 15px 0;
+        }
+
+        .btn-level {
+            background-color: #ddd;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 15px;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #bbb;
+        }
+
+        .btn-level.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 0 #1f7a6f;
+            transform: translateY(-2px);
+        }
+
+        /* Instruction & Status */
+        .instruction {
+            font-size: 18px;
+            margin: 10px 0;
+            background-color: var(--accent-color);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Train Area */
+        .train-track {
+            background-color: #a8dadc;
+            padding: 30px 10px 40px 10px;
+            border-radius: 25px;
+            margin: 20px auto;
+            max-width: 950px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: relative;
+            box-shadow: inset 0 -10px 0 #81c3d4;
+        }
+
+        .locomotive {
+            width: 120px;
+            height: 100px;
+            background: var(--secondary-color);
+            border-radius: 20px 20px 5px 5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+        }
+
+        .locomotive::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 20px;
+            width: 30px;
+            height: 25px;
+            background: #333;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .wheel {
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -15px;
+            border: 4px solid #fff;
+        }
+
+        .wheel.left { left: 15px; }
+        .wheel.right { right: 15px; }
+
+        .connector {
+            width: 20px;
+            height: 12px;
+            background: #555;
+            margin: 0 -5px;
+            z-index: 1;
+        }
+
+        .train-car {
+            width: 120px;
+            height: 100px;
+            border-radius: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+        }
+
+        .window-slot {
+            width: 65px;
+            height: 65px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 3px dashed #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .window-slot:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary-color);
+        }
+
+        /* Options Area */
+        .options-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .options-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .option-item {
+            width: 75px;
+            height: 75px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 4px solid #fff;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .option-item.selected {
+            transform: scale(1.15);
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 15px var(--secondary-color);
+        }
+
+        .option-item.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* CSS Patterns */
+        .p-stripes-v { background: repeating-linear-gradient(90deg, #ff595e, #ff595e 12px, #ffffff 12px, #ffffff 24px); }
+        .p-stripes-h { background: repeating-linear-gradient(0deg, #1982c4, #1982c4 12px, #ffffff 12px, #ffffff 24px); }
+        .p-polkadot { background: radial-gradient(#8ac926 28%, transparent 30%), radial-gradient(#8ac926 28%, transparent 30%), #ffffff; background-position: 0 0, 15px 15px; background-size: 30px 30px; }
+        .p-checker { background: repeating-conic-gradient(#6a4c93 0% 25%, #ffffff 0% 50%); background-position: 0 0, 16px 16px; background-size: 32px 32px; }
+        .p-diagonal { background: repeating-linear-gradient(45deg, #ffca3a, #ffca3a 10px, #ffffff 10px, #ffffff 20px); }
+
+        /* Modal / Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 5px solid var(--primary-color);
+        }
+
+        .modal h2 { color: var(--secondary-color); font-size: 28px; margin-bottom: 10px; }
+        .modal p { font-size: 18px; margin-bottom: 20px; }
+
+        .btn-restart {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1f7a6f;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        .shake { animation: shake 0.4s; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="school-name">ASLA PAUD ISLAMIC SCHOOL</div>
+        <h1>🚂 Game Interaktif: Kereta Pola</h1>
+        <div class="bismillah">بسم الله الرحمن الرحيم</div>
+        <p>Mari mencocokkan pola jendela gerbong kereta api!</p>
+    </header>
+
+    <div class="level-container">
+        <span>Pilih Tingkat Kesulitan: </span>
+        <button class="btn-level active" onclick="startLevel(1)">Level 1 (3 Gerbong)</button>
+        <button class="btn-level" onclick="startLevel(2)">Level 2 (4 Gerbong)</button>
+        <button class="btn-level" onclick="startLevel(3)">Level 3 (5 Gerbong)</button>
+    </div>
+
+    <div class="instruction" id="instruction-text">
+        👉 Klik gambar di bawah, lalu klik jendela yang polanya sama!
+    </div>
+
+    <div class="train-track" id="train-track">
+        </div>
+
+    <div class="options-container">
+        <h3>Pilih Pola Jendela:</h3>
+        <div class="options-grid" id="options-grid">
+            </div>
+    </div>
+
+    <div class="modal" id="win-modal">
+        <div class="modal-content">
+            <h2>🎉 Masya Allah, Hebat! 🎉</h2>
+            <p>Alhamdulillah, kamu berhasil melengkapi semua gerbong kereta dengan benar!</p>
+            <button class="btn-restart" onclick="nextLevel()">Lanjut Main 🚀</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Pola
+        const allPatterns = [
+            { id: 'p-stripes-v', name: 'Garis Tegak' },
+            { id: 'p-polkadot', name: 'Polkadot' },
+            { id: 'p-checker', name: 'Kotak-kotak' },
+            { id: 'p-stripes-h', name: 'Garis Mendatar' },
+            { id: 'p-diagonal', name: 'Garis Miring' }
+        ];
+
+        let currentLevel = 1;
+        let selectedOption = null;
+        let correctCount = 0;
+        let targetCount = 0;
+
+        function startLevel(level) {
+            currentLevel = level;
+            correctCount = 0;
+            selectedOption = null;
+            
+            // Atur tombol aktif
+            document.querySelectorAll('.btn-level').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx + 1 === level);
+            });
+
+            // Tentukan jumlah gerbong berdasarkan level
+            targetCount = level === 1 ? 3 : (level === 2 ? 4 : 5);
+
+            // Ambil pola sesuai level
+            let activePatterns = allPatterns.slice(0, targetCount);
+            
+            renderTrain(activePatterns);
+            renderOptions(activePatterns);
+        }
+
+        function renderTrain(patterns) {
+            const track = document.getElementById('train-track');
+            track.innerHTML = '';
+
+            // Buat Lokomotif
+            const loco = document.createElement('div');
+            loco.className = 'locomotive';
+            loco.innerHTML = 'ASLA<div class="wheel left"></div><div class="wheel right"></div>';
+            track.appendChild(loco);
+
+            // Buat Gerbong
+            patterns.forEach((pattern) => {
+                const conn = document.createElement('div');
+                conn.className = 'connector';
+                track.appendChild(conn);
+
+                const car = document.createElement('div');
+                car.className = `train-car ${pattern.id}`;
+                car.innerHTML = `
+                    <div class="window-slot" data-pattern="${pattern.id}" onclick="placePattern(this)">
+                        ❓
+                    </div>
+                    <div class="wheel left"></div>
+                    <div class="wheel right"></div>
+                `;
+                track.appendChild(car);
+            });
+        }
+
+        function renderOptions(patterns) {
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+
+            // Acak urutan pilihan
+            const shuffled = [...patterns].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((pattern) => {
+                const opt = document.createElement('div');
+                opt.className = `option-item ${pattern.id}`;
+                opt.dataset.pattern = pattern.id;
+                opt.onclick = () => selectOption(opt);
+                grid.appendChild(opt);
+            });
+        }
+
+        function selectOption(element) {
+            if (element.classList.contains('used')) return;
+
+            // Hapus seleksi sebelumnya
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            
+            // Pilih yang baru
+            element.classList.add('selected');
+            selectedOption = element.dataset.pattern;
+            
+            document.getElementById('instruction-text').innerHTML = "✨ Sekarang klik gerbong yang polanya sama!";
+            document.getElementById('instruction-text').style.backgroundColor = "#90be6d";
+            document.getElementById('instruction-text').style.color = "#fff";
+        }
+
+        function placePattern(slotElement) {
+            if (!selectedOption) {
+                alert("Pilih gambar pola yang ada di bawah terlebih dahulu ya!");
+                return;
+            }
+
+            const targetPattern = slotElement.dataset.pattern;
+
+            if (selectedOption === targetPattern) {
+                // Jawaban Benar
+                slotElement.className = `window-slot ${selectedOption}`;
+                slotElement.innerHTML = '';
+                slotElement.style.border = '2px solid #fff';
+                slotElement.onclick = null; // Kunci slot
+
+                // Tandai opsi sudah dipakai
+                const usedOption = document.querySelector(`.option-item[data-pattern="${selectedOption}"]`);
+                if (usedOption) {
+                    usedOption.classList.remove('selected');
+                    usedOption.classList.add('used');
+                }
+
+                selectedOption = null;
+                correctCount++;
+                
+                document.getElementById('instruction-text').innerHTML = "⭐ Wah, Benar! Pilih pola berikutnya ya.";
+                document.getElementById('instruction-text').style.backgroundColor = "#e9c46a";
+                document.getElementById('instruction-text').style.color = "#333";
+
+                // Cek Menang
+                if (correctCount === targetCount) {
+                    setTimeout(() => {
+                        document.getElementById('win-modal').style.display = 'flex';
+                    }, 500);
+                }
+            } else {
+                // Jawaban Salah
+                slotElement.parentElement.classList.add('shake');
+                document.getElementById('instruction-text').innerHTML = "❌ Eits, polanya belum sama. Coba lagi ya!";
+                document.getElementById('instruction-text').style.backgroundColor = "#e76f51";
+                document.getElementById('instruction-text').style.color = "#fff";
+
+                setTimeout(() => {
+                    slotElement.parentElement.classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        function nextLevel() {
+            document.getElementById('win-modal').style.display = 'none';
+            if (currentLevel < 3) {
+                startLevel(currentLevel + 1);
+            } else {
+                startLevel(1); // Ulang dari awal jika sudah level 3
+            }
+        }
+
+        // Mulai game di Level 1 saat web dibuka
+        window.onload = () => startLevel(1);
+    </script>
+</body>
+</html>
